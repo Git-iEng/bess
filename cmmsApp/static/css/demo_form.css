@@ -200,3 +200,51 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--brand-weak);b
   .modal__close{ top: 8px; right: 8px; }
 }
   
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: none;
+}
+
+.modal.is-open {
+  display: block;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.modal__dialog {
+  position: relative;
+  z-index: 20001;
+  width: min(92vw, 520px);
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 4vh auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #000;
+  font-size: 22px;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

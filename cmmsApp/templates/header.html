@@ -41,9 +41,7 @@
         <li class="dropdown__item">
           <a href="#products" class="nav__link" data-scroll-to>Our Expertise</a>
         </li>
-        {% comment %} <li class="dropdown__item">
-          <a href="#projects" class="nav__link" data-scroll-to>Projects</a>
-        </li> {% endcomment %}
+        
         <li class="dropdown__item">
           <a href="#gallery" class="nav__link" data-scroll-to>Gallery</a>
         </li>
@@ -55,9 +53,11 @@
           <a href="#contact" class="nav__link" data-scroll-to>Contact</a>
         </li>
 
-        <button type="button" class="book-demo-btn js-open-demo" data-scroll-to data-target="#request-demo">
+        <li class="dropdown__item">
+        <button type="button" class="book-demo-btn js-open-demo">
           Submit Inquiry <i class="bi bi-arrow-right-circle"></i>
         </button>
+      </li>
       </ul>
     </div>
   </nav>
@@ -67,87 +67,7 @@
   <!--=============== MAIN JS ===============-->
   <script src="{% static 'js/header.js' %}"></script>
   <script defer src="{% static 'js/demo_form.js' %}"></script>
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const header = document.querySelector(".header");
-  const nav = document.querySelector(".nav");
-  const navMenu = document.getElementById("nav-menu");
-  const navToggle = document.getElementById("nav-toggle");
-  const navLinks = document.querySelectorAll(".nav__link[data-scroll-to], .nav__logo[data-scroll-to]");
-  const demoBtn = document.querySelector(".js-open-demo");
-
-  function headerOffset() {
-    return header ? header.offsetHeight : 0;
-  }
-
-  function smoothScrollTo(targetSel) {
-    const target = document.querySelector(targetSel);
-    if (!target) return;
-
-    const y = target.getBoundingClientRect().top + window.pageYOffset - headerOffset();
-    window.scrollTo({
-      top: y,
-      behavior: "smooth"
-    });
-  }
-
-  function openMenu() {
-    navMenu.classList.add("show-menu");
-    nav.classList.add("show-icon");
-    navToggle.setAttribute("aria-expanded", "true");
-    document.body.classList.add("no-scroll");
-  }
-
-  function closeMenu() {
-    navMenu.classList.remove("show-menu");
-    nav.classList.remove("show-icon");
-    navToggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("no-scroll");
-  }
-
-  navToggle.addEventListener("click", function (e) {
-    e.stopPropagation();
-
-    if (navMenu.classList.contains("show-menu")) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  });
-
-  navLinks.forEach(link => {
-    link.addEventListener("click", function (e) {
-      const targetSel = this.getAttribute("href");
-      if (!targetSel || !targetSel.startsWith("#")) return;
-
-      e.preventDefault();
-      closeMenu();
-
-      setTimeout(() => {
-        smoothScrollTo(targetSel);
-      }, 250);
-    });
-  });
-
-  if (demoBtn) {
-    demoBtn.addEventListener("click", function () {
-      closeMenu();
-    });
-  }
-
-  document.addEventListener("click", function (e) {
-    if (navMenu.classList.contains("show-menu") && !nav.contains(e.target)) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      closeMenu();
-    }
-  });
-});
-</script>
+  
 
 </body>
 </html>
